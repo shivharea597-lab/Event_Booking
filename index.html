@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events Ease – Smart Event Discovery & Management Platform</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       MAIN NAVIGATION BAR
+       ========================================================================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="javascript:void(0)" onclick="app.navigate('home')" class="brand-logo">
+        <div class="logo-icon"><i class="fa-solid fa-sparkles"></i></div>
+        <span>Events Ease</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav>
+        <ul class="nav-links">
+          <li><a class="nav-link active" data-view="home" onclick="app.navigate('home')">Home</a></li>
+          <li><a class="nav-link" data-view="college" onclick="app.navigate('college')">College</a></li>
+          <li><a class="nav-link" data-view="wedding" onclick="app.navigate('wedding')">Weddings</a></li>
+          <li><a class="nav-link" data-view="music" onclick="app.navigate('music')">Music</a></li>
+          <li><a class="nav-link" data-view="business" onclick="app.navigate('business')">Business</a></li>
+          <li><a class="nav-link" data-view="birthday" onclick="app.navigate('birthday')">Birthdays</a></li>
+          <li><a class="nav-link" data-view="bookings" onclick="app.navigate('bookings')">My Bookings</a></li>
+          <li><a class="nav-link" data-view="about" onclick="app.navigate('about')">About & Help</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Buttons & Profile -->
+      <div class="nav-actions">
+        <div id="nav-user-container">
+          <!-- Injected via JavaScript: Glowing Limelight Sign In button or User Pill -->
+        </div>
+        <button class="mobile-menu-btn" onclick="app.toggleMobileMenu()" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-drawer" style="display: none; background: #0f172a; padding: 1.5rem; border-bottom: 1px solid var(--border-color);">
+    <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem;">
+      <li><a href="javascript:void(0)" onclick="app.navigate('home'); app.toggleMobileMenu()">Home</a></li>
+      <li><a href="javascript:void(0)" onclick="app.navigate('college'); app.toggleMobileMenu()">College Events (10)</a></li>
+      <li><a href="javascript:void(0)" onclick="app.navigate('wedding'); app.toggleMobileMenu()">Weddings & Receptions (10)</a></li>
+      <li><a href="javascript:void(0)" onclick="app.navigate('music'); app.toggleMobileMenu()">Concerts & Music (10)</a></li>
+      <li><a href="javascript:void(0)" onclick="app.navigate('business'); app.toggleMobileMenu()">Business & Summits (10)</a></li>
+      <li><a href="javascript:void(0)" onclick="app.navigate('birthday'); app.toggleMobileMenu()">Birthdays & Private (10)</a></li>
+      <li><a href="javascript:void(0)" onclick="app.navigate('bookings'); app.toggleMobileMenu()">My Bookings</a></li>
+      <li><a href="javascript:void(0)" onclick="app.navigate('about'); app.toggleMobileMenu()">About Us & Contact</a></li>
+      <li>
+        <button class="btn btn-limelight-nav" style="width: 100%; justify-content: center;" onclick="app.toggleMobileMenu(); app.openAuthModal('login');">
+          <i class="fa-solid fa-right-to-bracket"></i> Open Limelight Login
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ==========================================================================
+       MODULE 1: HOME VIEW
+       ========================================================================== -->
+  <main id="view-home" class="module-view active-view">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top-actions">
+          <div class="hero-badge"><i class="fa-solid fa-bolt"></i> Next-Gen College Project Demonstration</div>
+          <button class="hero-limelight-pill" onclick="app.openAuthModal('login')">
+            <i class="fa-brands fa-google"></i> Try Heavy Limelight Sign In
+          </button>
+        </div>
+
+        <h1 class="hero-title">Discover, Plan & Book <span>Extraordinary Experiences</span> with Ease</h1>
+        <p class="hero-desc">From collegiate hackathons and premier rock festivals to curated corporate summits and dream weddings—your unified gateway to memorable moments.</p>
+
+        <!-- Search Bar Component -->
+        <div class="search-box-card">
+          <div class="search-grid">
+            <div class="search-field">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="home-search-input" placeholder="Search events by title, college, artist, or tags..." oninput="app.handleFilterChange()">
+            </div>
+            <div class="search-field">
+              <i class="fa-solid fa-location-dot"></i>
+              <select id="home-location-filter" onchange="app.handleFilterChange()">
+                <option value="all">All Locations</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Delhi NCR">Delhi NCR</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Goa">Goa</option>
+                <option value="Udaipur">Udaipur</option>
+              </select>
+            </div>
+            <div class="search-field">
+              <i class="fa-solid fa-arrow-down-wide-short"></i>
+              <select id="home-sort-filter" onchange="app.handleFilterChange()">
+                <option value="popular">Most Popular</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="date">Date: Upcoming</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="app.handleFilterChange()">
+              <i class="fa-solid fa-filter"></i> Apply
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Pills Bar -->
+        <div class="category-pills">
+          <div class="category-pill active" onclick="app.setCategoryFilter('all', this)"><i class="fa-solid fa-border-all"></i> All Categories (50)</div>
+          <div class="category-pill" onclick="app.setCategoryFilter('college', this)"><i class="fa-solid fa-graduation-cap"></i> College Events (10)</div>
+          <div class="category-pill" onclick="app.setCategoryFilter('wedding', this)"><i class="fa-solid fa-ring"></i> Weddings (10)</div>
+          <div class="category-pill" onclick="app.setCategoryFilter('music', this)"><i class="fa-solid fa-music"></i> Music & Gigs (10)</div>
+          <div class="category-pill" onclick="app.setCategoryFilter('business', this)"><i class="fa-solid fa-briefcase"></i> Business (10)</div>
+          <div class="category-pill" onclick="app.setCategoryFilter('birthday', this)"><i class="fa-solid fa-cake-candles"></i> Birthdays (10)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform Highlights Section -->
+    <section class="container">
+      <!-- Special Highlight for Birthday Girl Fensi (Age 22) -->
+      <div class="fensi-special-banner">
+        <div>
+          <div class="fensi-badge"><i class="fa-solid fa-crown"></i> Exclusive VIP Celebration Feature</div>
+          <h2 class="fensi-title">Fensi's 22nd Golden Glow Birthday Bash ✨</h2>
+          <p class="fensi-desc">Celebrate birthday girl <strong>Fensi turning 22</strong> in ultimate luxury! Customized neon lounge setup, gourmet pastry bar, live DJ acoustics, and personalized mocktail crafting stations.</p>
+          <div class="fensi-features">
+            <div class="f-item"><i class="fa-solid fa-wand-magic-sparkles"></i> 22nd Milestone Theme</div>
+            <div class="f-item"><i class="fa-solid fa-champagne-glasses"></i> Private Lounge Entry</div>
+            <div class="f-item"><i class="fa-solid fa-camera-retro"></i> Cinematic 360° Photo Booth</div>
+          </div>
+        </div>
+        <div>
+          <button class="btn btn-accent" onclick="app.openEventById('evt-fensi-22')">
+            <i class="fa-solid fa-gift"></i> Book Celebration Pass
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Platform Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-number">12,450+</div>
+          <div class="stat-label">Active Campus Attendees</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">180+</div>
+          <div class="stat-label">Verified Event Partners</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">99.8%</div>
+          <div class="stat-label">Satisfied Registrations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">4.9 / 5</div>
+          <div class="stat-label">Average Experience Rating</div>
+        </div>
+      </div>
+
+      <!-- Live Event Catalog Grid -->
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Explore Trending Experiences</h2>
+          <p class="section-subtitle">Real-time availability with verified organizer guarantee</p>
+        </div>
+        <span id="events-count-badge" style="font-size: 0.9rem; color: var(--text-muted);">Showing all active events</span>
+      </div>
+
+      <div class="events-grid" id="main-events-grid">
+        <!-- Rendered by JavaScript dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       MODULE 2: COLLEGE EVENTS VIEW (10 EVENTS)
+       ========================================================================== -->
+  <main id="view-college" class="module-view">
+    <div class="container" style="padding-top: 2rem;">
+      <div class="module-banner">
+        <h2>🎓 College Festivals & Tech Symposiums</h2>
+        <p>Featuring <strong>RB Institute of Management Studies</strong> alongside inter-college hackathons, cultural spectacles, esports tournaments, and academic summits.</p>
+      </div>
+      <div class="events-grid" id="college-events-grid"></div>
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       MODULE 3: WEDDING EVENTS VIEW (10 EVENTS)
+       ========================================================================== -->
+  <main id="view-wedding" class="module-view">
+    <div class="container" style="padding-top: 2rem;">
+      <div class="module-banner">
+        <h2>💍 Luxury Weddings & Reception Masterpieces</h2>
+        <p>Complete royal wedding curation: heritage decor, gourmet multi-cuisine catering, cinematic photography, and bridal styling.</p>
+      </div>
+      <div class="events-grid" id="wedding-events-grid"></div>
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       MODULE 4: MUSIC EVENTS VIEW (10 EVENTS)
+       ========================================================================== -->
+  <main id="view-music" class="module-view">
+    <div class="container" style="padding-top: 2rem;">
+      <div class="module-banner">
+        <h2>🎵 High-Voltage Concerts & Music Festivals</h2>
+        <p>Catch your favorite indie vocalists, electronic DJs, Sufi maestros, and stadium-filling rock icons live on stage.</p>
+      </div>
+      <div class="events-grid" id="music-events-grid"></div>
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       MODULE 5: BUSINESS EVENTS VIEW (10 EVENTS)
+       ========================================================================== -->
+  <main id="view-business" class="module-view">
+    <div class="container" style="padding-top: 2rem;">
+      <div class="module-banner">
+        <h2>💼 Tech Summits, Expos & Conclaves</h2>
+        <p>Network with venture capitalists, startup founders, AI specialists, and corporate executives worldwide.</p>
+      </div>
+      <div class="events-grid" id="business-events-grid"></div>
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       MODULE 6: BIRTHDAY & PRIVATE EVENTS VIEW (10 EVENTS)
+       ========================================================================== -->
+  <main id="view-birthday" class="module-view">
+    <div class="container" style="padding-top: 2rem;">
+      <div class="module-banner">
+        <h2>🎂 Private Soirées, Milestones & Birthday Bashes</h2>
+        <p>Featuring our VIP Special: <strong>Fensi's 22nd Birthday Celebration</strong> alongside bespoke private lounge celebrations.</p>
+      </div>
+      <div class="events-grid" id="birthday-events-grid"></div>
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       MODULE 9: MY BOOKINGS DASHBOARD
+       ========================================================================== -->
+  <main id="view-bookings" class="module-view">
+    <div class="container" style="padding-top: 2.5rem; max-width: 900px;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">My Booked Passes</h2>
+          <p class="section-subtitle">Real-time status, digital access passes, and cancellation controls</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="app.requestResetDemoBookings()">
+          <i class="fa-solid fa-trash-can"></i> Reset Demo Bookings
+        </button>
+      </div>
+
+      <div id="bookings-container" class="bookings-list">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       MODULE 10: ABOUT US & CONTACT US & FAQS
+       ========================================================================== -->
+  <main id="view-about" class="module-view">
+    <div class="container" style="padding-top: 2.5rem; max-width: 960px;">
+      <div class="module-banner">
+        <h2>About Events Ease</h2>
+        <p>A flagship Computer Science project combining progressive design principles, responsive web architecture, and accessible transaction simulations.</p>
+      </div>
+
+      <!-- Project Credential Summary -->
+      <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2rem; margin-bottom: 2.5rem;">
+        <h3 style="font-family: var(--font-heading); margin-bottom: 0.8rem; color: #fff;">Project Architecture & Tech Stack</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">
+          Developed purely using Semantic HTML5, CSS3 Variables, Glassmorphism & Limelight design tokens, and Vanilla JavaScript. Features client-side routing, automated tax calculations, Google-style account switching, and instant LocalStorage synchronization without third-party frameworks.
+        </p>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-avatar"><i class="fa-solid fa-code"></i></div>
+            <h4 style="color:#fff;">Frontend & UX</h4>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Custom CSS3 & Limelight Effects</p>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar"><i class="fa-solid fa-database"></i></div>
+            <h4 style="color:#fff;">State Manager</h4>
+            <p style="font-size:0.85rem; color:var(--text-muted);">LocalStorage & Session Store</p>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar"><i class="fa-solid fa-shield-halved"></i></div>
+            <h4 style="color:#fff;">Demo Gateway</h4>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Simulated UPI / Card Validation</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form & Interactive FAQs -->
+      <div class="about-grid">
+        <!-- Contact Form -->
+        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2rem;">
+          <h3 style="font-family: var(--font-heading); margin-bottom: 1rem; color: #fff;">Send an Inquiry</h3>
+          <form id="contact-form" onsubmit="app.handleContactSubmit(event)">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="contact-name" placeholder="Alex Morgan" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="contact-email" placeholder="alex@college.edu" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message</label>
+              <textarea class="form-control" id="contact-message" rows="4" placeholder="Ask about organizer partnerships or venue inquiries..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i class="fa-solid fa-paper-plane"></i> Submit Message
+            </button>
+          </form>
+        </div>
+
+        <!-- Interactive FAQ Accordion -->
+        <div>
+          <h3 style="font-family: var(--font-heading); margin-bottom: 1rem; color: #fff;">Frequently Asked Questions</h3>
+          
+          <div class="faq-item active" onclick="app.toggleFaq(this)">
+            <div class="faq-question">
+              <span>Is this an active payment gateway?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              No, this application is engineered strictly as a high-fidelity academic simulation. No real money or banking credentials are ever billed or stored.
+            </div>
+          </div>
+
+          <div class="faq-item" onclick="app.toggleFaq(this)">
+            <div class="faq-question">
+              <span>Where is my booking data stored?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              Your registrations and session details are persisted on your device's browser <code>localStorage</code>, which enables state retention across reloads.
+            </div>
+          </div>
+
+          <div class="faq-item" onclick="app.toggleFaq(this)">
+            <div class="faq-question">
+              <span>Can I cancel tickets anytime?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              Yes! You can instantly release your tickets in the "My Bookings" module with single-click confirmation and receive an immediate demo refund receipt.
+            </div>
+          </div>
+
+          <div class="faq-item" onclick="app.toggleFaq(this)">
+            <div class="faq-question">
+              <span>Can I customize the Birthday Girl package?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              Yes, <strong>Fensi's 22nd Golden Glow Bash</strong> includes modular tier configurations (VIP Table, DJ shout-out, customized birthday mocktail bar).
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       FULL-SCREEN HEAVY LIMELIGHT GOOGLE-STYLE LOGIN & REGISTER OVERLAY
+       ========================================================================== -->
+  <div class="limelight-overlay" id="auth-modal" aria-modal="true" role="dialog">
+    <!-- Animated Limelight Spotlights & Floating Orbs -->
+    <div class="limelight-stage">
+      <div class="lime-beam lime-beam-1"></div>
+      <div class="lime-beam lime-beam-2"></div>
+      <div class="lime-beam lime-beam-3"></div>
+      <div class="lime-orb lime-orb-1"></div>
+      <div class="lime-orb lime-orb-2"></div>
+      <div class="lime-orb lime-orb-3"></div>
+      <div class="lime-orb lime-orb-4"></div>
+      <div class="lime-orb lime-orb-5"></div>
+    </div>
+
+    <!-- Rotating Neon-Lime Conic Border Card -->
+    <div class="limelight-card-wrap">
+      <div class="limelight-card">
+        <!-- Google-style Top Indeterminate Progress Bar -->
+        <div class="google-progress-track" id="google-progress-track">
+          <div class="google-progress-bar"></div>
+        </div>
+
+        <button class="limelight-close" onclick="app.closeModal('auth-modal')" aria-label="Close Sign In">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <!-- Dynamic Card Header -->
+        <div class="limelight-header">
+          <div class="limelight-emblem">
+            <i class="fa-solid fa-sparkles"></i>
+          </div>
+          <h2 class="limelight-title" id="auth-heading">Sign in</h2>
+          <p class="limelight-subtitle" id="auth-subheading">to continue to <strong>Events Ease</strong></p>
+        </div>
+
+        <!-- VIEW A: SIGN IN FORM -->
+        <div id="auth-step-login">
+          <button type="button" class="btn-google-signin" onclick="app.openGoogleAccountChooser()">
+            <!-- Crisp Multi-Color Google 'G' SVG -->
+            <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <div class="auth-divider">or continue with email</div>
+
+          <form id="login-form" onsubmit="app.handleLogin(event)">
+            <div class="floating-field">
+              <input type="email" id="login-email" class="floating-input" placeholder=" " required>
+              <label for="login-email" class="floating-label">Email or phone</label>
+            </div>
+
+            <div class="floating-field">
+              <input type="password" id="login-password" class="floating-input has-icon" placeholder=" " required>
+              <label for="login-password" class="floating-label">Enter your password</label>
+              <button type="button" class="pass-toggle-btn" onclick="app.togglePasswordVisibility('login-password', this)" aria-label="Show password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+
+            <div class="auth-options-row">
+              <label class="lime-checkbox-label">
+                <input type="checkbox" id="stay-signed-in" checked>
+                <span>Stay signed in</span>
+              </label>
+              <span class="auth-link-lime" onclick="app.handleForgotPassword()">Forgot password?</span>
+            </div>
+
+            <button type="submit" class="btn-limelight-heavy" id="login-submit-btn">
+              <span>Sign In</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+
+          <div class="auth-footer-links">
+            <div>
+              New to Events Ease?
+              <span class="auth-link-lime" onclick="app.switchAuthTab('register')">Create account</span>
+            </div>
+            <button type="button" class="guest-skip-btn" onclick="app.closeModal('auth-modal')">
+              <i class="fa-regular fa-compass"></i> Continue as Guest
+            </button>
+          </div>
+        </div>
+
+        <!-- VIEW B: GOOGLE-STYLE ACCOUNT CHOOSER STEP -->
+        <div id="auth-step-google" style="display: none;">
+          <div class="google-chooser-list">
+            <button type="button" class="google-account-row" onclick="app.selectGoogleAccount('Fensi Patel', 'fensi.patel@college.edu', '+91 98765 43210', 'RB Institute of Management Studies')">
+              <div class="g-acc-avatar" style="background: linear-gradient(135deg, #bef264, #10b981); color: #052e16;">FP</div>
+              <div class="g-acc-meta">
+                <span class="g-acc-name">Fensi Patel</span>
+                <span class="g-acc-email">fensi.patel@college.edu</span>
+                <span class="g-acc-tag"><i class="fa-solid fa-graduation-cap"></i> RB Institute of Management Studies</span>
+              </div>
+            </button>
+
+            <button type="button" class="google-account-row" onclick="app.selectGoogleAccount('Shivani Sharma', 'shivani.bca@college.edu', '+91 98234 55110', 'RB Institute of Management Studies')">
+              <div class="g-acc-avatar" style="background: linear-gradient(135deg, #38bdf8, #6366f1); color: #fff;">SS</div>
+              <div class="g-acc-meta">
+                <span class="g-acc-name">Shivani Sharma</span>
+                <span class="g-acc-email">shivani.bca@college.edu</span>
+                <span class="g-acc-tag"><i class="fa-solid fa-star"></i> Verified Student Account</span>
+              </div>
+            </button>
+
+            <button type="button" class="google-account-row" onclick="app.useAnotherAccount()">
+              <div class="g-acc-avatar" style="background: rgba(255,255,255,0.08); color: #cbd5e1;">
+                <i class="fa-regular fa-user"></i>
+              </div>
+              <div class="g-acc-meta">
+                <span class="g-acc-name">Use another account</span>
+                <span class="g-acc-email">Sign in with a different email address</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="auth-footer-links">
+            <span class="auth-link-lime" onclick="app.switchAuthTab('login')">
+              <i class="fa-solid fa-arrow-left"></i> Back to Sign In
+            </span>
+          </div>
+        </div>
+
+        <!-- VIEW C: CREATE ACCOUNT FORM -->
+        <div id="auth-step-register" style="display: none;">
+          <form id="register-form" onsubmit="app.handleRegister(event)">
+            <div class="floating-field">
+              <input type="text" id="reg-name" class="floating-input" placeholder=" " required>
+              <label for="reg-name" class="floating-label">Full Name</label>
+            </div>
+
+            <div class="floating-field">
+              <input type="email" id="reg-email" class="floating-input" placeholder=" " required>
+              <label for="reg-email" class="floating-label">Email Address</label>
+            </div>
+
+            <div class="floating-field">
+              <input type="text" id="reg-college" class="floating-input" placeholder=" " value="RB Institute of Management Studies">
+              <label for="reg-college" class="floating-label">College / Organization</label>
+            </div>
+
+            <div class="floating-field">
+              <input type="password" id="reg-pass" class="floating-input has-icon" placeholder=" " required>
+              <label for="reg-pass" class="floating-label">Create Password</label>
+              <button type="button" class="pass-toggle-btn" onclick="app.togglePasswordVisibility('reg-pass', this)" aria-label="Show password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+
+            <button type="submit" class="btn-limelight-heavy" style="margin-top: 0.4rem;">
+              <span>Create Account</span>
+              <i class="fa-solid fa-sparkles"></i>
+            </button>
+          </form>
+
+          <div class="auth-footer-links">
+            <div>
+              Already have an account?
+              <span class="auth-link-lime" onclick="app.switchAuthTab('login')">Sign in instead</span>
+            </div>
+            <button type="button" class="guest-skip-btn" onclick="app.closeModal('auth-modal')">
+              <i class="fa-regular fa-compass"></i> Continue as Guest
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 1: EVENT DETAILS MODAL
+       ========================================================================== -->
+  <div class="modal-overlay" id="event-details-modal">
+    <div class="modal-window">
+      <button class="modal-close-btn" onclick="app.closeModal('event-details-modal')" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="modal-event-img" class="modal-banner-img" src="" alt="Event Banner">
+      <div class="modal-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem; flex-wrap:wrap; gap:8px;">
+          <span class="card-category-badge" style="position:static;" id="modal-event-category">Category</span>
+          <span style="color:var(--secondary); font-weight:700; font-size:1.15rem;" id="modal-event-price">₹0</span>
+        </div>
+        <h2 id="modal-event-title" style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 0.8rem; color:#fff;">Event Title</h2>
+        <p id="modal-event-desc" style="color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem;">Event detailed description goes here.</p>
+
+        <div class="details-meta-grid">
+          <div class="detail-item">
+            <span class="detail-label"><i class="fa-regular fa-calendar"></i> Date</span>
+            <span class="detail-val" id="modal-event-date">Date info</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label"><i class="fa-regular fa-clock"></i> Time</span>
+            <span class="detail-val" id="modal-event-time">Time info</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label"><i class="fa-solid fa-location-pin"></i> Venue</span>
+            <span class="detail-val" id="modal-event-venue">Venue info</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label"><i class="fa-solid fa-user-tie"></i> Organizer</span>
+            <span class="detail-val" id="modal-event-organizer">Organizer name</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label"><i class="fa-solid fa-ticket"></i> Availability</span>
+            <span class="detail-val" id="modal-event-seats">45 Seats Left</span>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:1rem; justify-content:flex-end; margin-top:1.5rem;">
+          <button class="btn btn-outline" onclick="app.closeModal('event-details-modal')">Close</button>
+          <button class="btn btn-primary" id="modal-book-now-btn" onclick="app.initiateBookingFromDetails()">
+            <i class="fa-solid fa-ticket"></i> Proceed to Book
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 2: INTERACTIVE BOOKING SYSTEM & PAYMENT
+       ========================================================================== -->
+  <div class="modal-overlay" id="booking-modal">
+    <div class="modal-window">
+      <button class="modal-close-btn" onclick="app.closeModal('booking-modal')" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-body">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:1.5rem;">
+          <div style="width:36px; height:36px; border-radius:8px; background:var(--primary); display:flex; align-items:center; justify-content:center; color:#fff;">
+            <i class="fa-solid fa-receipt"></i>
+          </div>
+          <div>
+            <h2 style="font-family: var(--font-heading); font-size: 1.4rem; color:#fff;">Reserve Tickets</h2>
+            <p id="booking-modal-subtitle" style="font-size:0.85rem; color:var(--text-muted);">Event Name</p>
+          </div>
+        </div>
+
+        <form id="booking-form" onsubmit="app.processCheckout(event)">
+          <!-- Ticket Stepper -->
+          <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border-color); padding:1.2rem; border-radius:var(--radius-md); margin-bottom:1.5rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <span style="font-weight:700; color:#fff; display:block;">Select Quantity</span>
+                <span style="font-size:0.85rem; color:var(--text-muted);" id="booking-ticket-unit-price">₹0 per pass</span>
+              </div>
+              <div class="qty-stepper">
+                <button type="button" class="stepper-btn" onclick="app.updateTicketQty(-1)">-</button>
+                <span class="stepper-value" id="booking-qty-display">1</span>
+                <button type="button" class="stepper-btn" onclick="app.updateTicketQty(1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Attendee Details -->
+          <h4 style="font-family: var(--font-heading); margin-bottom: 0.8rem; color:#fff; font-size:1.05rem;">Primary Attendee Info</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="bk-name" required placeholder="Fensi Patel">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="bk-email" required placeholder="fensi@example.com">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" id="bk-phone" required placeholder="+91 98765 43210">
+            </div>
+            <div class="form-group">
+              <label class="form-label">College / Organization</label>
+              <input type="text" class="form-control" id="bk-org" placeholder="RB Institute of Management Studies">
+            </div>
+          </div>
+
+          <!-- Promo Code Input -->
+          <div class="promo-box">
+            <input type="text" class="form-control" id="promo-code-input" placeholder="Have a coupon? Try 'COLLEGE20' or 'FENSI22'">
+            <button type="button" class="btn btn-outline" onclick="app.applyPromoCode()">Apply</button>
+          </div>
+          <p id="promo-status-msg" style="font-size:0.82rem; margin-top:-0.8rem; margin-bottom:1rem;"></p>
+
+          <!-- Price Summary Calculation -->
+          <div class="price-breakdown">
+            <div class="price-line">
+              <span>Base Ticket Price (<span id="calc-qty">1</span>x)</span>
+              <span id="calc-base-subtotal">₹0</span>
+            </div>
+            <div class="price-line" id="discount-row" style="display:none; color:var(--success);">
+              <span>Special Promo Discount (20%)</span>
+              <span id="calc-discount">-₹0</span>
+            </div>
+            <div class="price-line">
+              <span>Taxes & GST (18%)</span>
+              <span id="calc-taxes">₹0</span>
+            </div>
+            <div class="price-line">
+              <span>Platform Convenience Fee</span>
+              <span>₹49</span>
+            </div>
+            <div class="price-line total">
+              <span>Grand Total</span>
+              <span id="calc-grand-total" style="color:var(--secondary);">₹0</span>
+            </div>
+          </div>
+
+          <!-- Demo Payment Selection Interface -->
+          <h4 style="font-family: var(--font-heading); margin-bottom: 0.6rem; color:#fff; font-size:1.05rem;">
+            Demo Payment Channel <span style="font-size:0.75rem; color:var(--accent-warm);">(Simulation)</span>
+          </h4>
+          <div class="pay-methods">
+            <div class="pay-method-card active" onclick="app.selectPaymentMethod(this, 'upi')">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+              <span style="font-size:0.85rem; font-weight:600;">UPI / GPay</span>
+            </div>
+            <div class="pay-method-card" onclick="app.selectPaymentMethod(this, 'card')">
+              <i class="fa-regular fa-credit-card"></i>
+              <span style="font-size:0.85rem; font-weight:600;">Debit / Card</span>
+            </div>
+            <div class="pay-method-card" onclick="app.selectPaymentMethod(this, 'netbanking')">
+              <i class="fa-solid fa-building-columns"></i>
+              <span style="font-size:0.85rem; font-weight:600;">NetBanking</span>
+            </div>
+          </div>
+
+          <div id="payment-input-container" style="margin-bottom:1.5rem;">
+            <input type="text" class="form-control" id="pay-upi-id" placeholder="Enter UPI ID (e.g. fensi@okhdfcbank)" value="demo.fensi@okaxis" required>
+          </div>
+
+          <div style="background:rgba(245, 158, 11, 0.1); border:1px solid rgba(245, 158, 11, 0.25); padding:0.8rem; border-radius:var(--radius-sm); font-size:0.82rem; color:#fde68a; margin-bottom:1.5rem;">
+            <i class="fa-solid fa-circle-info"></i> Academic Demo Notice: This triggers an instantaneous checkout animation without touching real payment gateways.
+          </div>
+
+          <button type="submit" id="pay-submit-btn" class="btn btn-primary" style="width: 100%; padding:0.9rem;">
+            <span>Authorize & Confirm Booking</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 3: BOOKING CONFIRMATION & TICKET PASS MODAL
+       ========================================================================== -->
+  <div class="modal-overlay" id="confirmation-modal">
+    <div class="modal-window" style="max-width: 600px;">
+      <button class="modal-close-btn" onclick="app.closeModal('confirmation-modal')" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-body" style="text-align: center;">
+        <div style="width:64px; height:64px; border-radius:50%; background:rgba(16, 185, 129, 0.2); border:2px solid var(--success); color:var(--success); font-size:2rem; display:flex; align-items:center; justify-content:center; margin:0 auto 1.2rem;">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h2 style="font-family: var(--font-heading); color:#fff; margin-bottom:0.4rem;">Booking Confirmed!</h2>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:1.5rem;">Your digital reservation pass has been generated and securely saved.</p>
+
+        <!-- Printable/Viewable Simulated Pass -->
+        <div class="ticket-pass" id="printable-pass">
+          <div class="ticket-header">
+            <div style="text-align:left;">
+              <span style="font-size:0.75rem; text-transform:uppercase; color:var(--primary-light);">Events Ease Boarding Pass</span>
+              <h3 id="ticket-pass-event-title" style="font-family:var(--font-heading); font-size:1.2rem; color:#fff;">Event Title</h3>
+            </div>
+            <div class="ticket-qr">
+              <i class="fa-solid fa-qrcode" style="font-size:4rem; color:#0f172a;"></i>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; text-align:left; font-size:0.85rem;">
+            <div>
+              <span style="color:var(--text-muted); display:block; font-size:0.75rem;">BOOKING ID</span>
+              <strong id="ticket-pass-id" style="color:var(--secondary); font-family:var(--font-heading);">EE-2026-0000</strong>
+            </div>
+            <div>
+              <span style="color:var(--text-muted); display:block; font-size:0.75rem;">ATTENDEE</span>
+              <strong id="ticket-pass-attendee" style="color:#fff;">Fensi</strong>
+            </div>
+            <div>
+              <span style="color:var(--text-muted); display:block; font-size:0.75rem;">DATE & TIME</span>
+              <strong id="ticket-pass-date" style="color:#fff;">Nov 18, 2026</strong>
+            </div>
+            <div>
+              <span style="color:var(--text-muted); display:block; font-size:0.75rem;">PASSES / TOTAL PAID</span>
+              <strong id="ticket-pass-qty-paid" style="color:#fff;">2 Passes (₹1,500)</strong>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="window.print()">
+            <i class="fa-solid fa-print"></i> Print Ticket Pass
+          </button>
+          <button class="btn btn-primary" onclick="app.closeModal('confirmation-modal'); app.navigate('bookings');">
+            <i class="fa-solid fa-ticket"></i> View in My Bookings
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 5: USER PROFILE EDIT MODAL
+       ========================================================================== -->
+  <div class="modal-overlay" id="profile-modal">
+    <div class="modal-window" style="max-width: 500px;">
+      <button class="modal-close-btn" onclick="app.closeModal('profile-modal')" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-body">
+        <h3 style="font-family: var(--font-heading); margin-bottom: 1.2rem; color:#fff;">Student / User Profile</h3>
+        <form id="profile-form" onsubmit="app.handleProfileSave(event)">
+          <div class="form-group">
+            <label class="form-label">Display Name</label>
+            <input type="text" class="form-control" id="prof-name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" id="prof-email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contact Number</label>
+            <input type="text" class="form-control" id="prof-phone">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Campus / Department</label>
+            <input type="text" class="form-control" id="prof-campus" placeholder="RB Institute of Management Studies">
+          </div>
+
+          <div style="margin: 1.25rem 0; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+            <button type="button" class="btn btn-limelight-nav" style="width: 100%; justify-content: center; border-radius: 12px;" onclick="app.closeModal('profile-modal'); app.openAuthModal('login');">
+              <i class="fa-brands fa-google"></i> Switch Account / Login Page
+            </button>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap: 0.75rem;">
+            <button type="button" class="btn btn-danger btn-sm" onclick="app.handleLogout()">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+            </button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 6: CUSTOM IN-PAGE CONFIRMATION MODAL (NO window.confirm)
+       ========================================================================== -->
+  <div class="modal-overlay" id="action-confirm-modal">
+    <div class="modal-window" style="max-width: 440px;">
+      <button class="modal-close-btn" onclick="app.closeModal('action-confirm-modal')" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-body" style="text-align: center;">
+        <div style="width:54px; height:54px; border-radius:50%; background:rgba(239, 68, 68, 0.15); border:1px solid rgba(239, 68, 68, 0.35); color:#f87171; font-size:1.5rem; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem;">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 id="confirm-modal-title" style="font-family: var(--font-heading); color:#fff; margin-bottom:0.5rem;">Confirm Action</h3>
+        <p id="confirm-modal-message" style="color:var(--text-muted); font-size:0.92rem; margin-bottom:1.5rem;">Are you sure you want to proceed?</p>
+        <div style="display:flex; gap:0.8rem; justify-content:center;">
+          <button class="btn btn-outline btn-sm" onclick="app.closeModal('action-confirm-modal')">Keep It</button>
+          <button class="btn btn-danger btn-sm" id="confirm-modal-yes-btn" onclick="app.executePendingConfirm()">Yes, Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="margin-bottom:1rem;">
+            <div class="logo-icon"><i class="fa-solid fa-sparkles"></i></div>
+            <span>Events Ease</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.6; max-width:320px;">
+            The all-in-one event discovery and smart booking architecture designed for universities, private planners, and music summits.
+          </p>
+          <div class="social-links">
+            <a href="javascript:void(0)" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="javascript:void(0)" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="javascript:void(0)" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="javascript:void(0)" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Event Modules</h4>
+          <ul>
+            <li><a href="javascript:void(0)" onclick="app.navigate('college')">College Festivals (10)</a></li>
+            <li><a href="javascript:void(0)" onclick="app.navigate('wedding')">Royal Weddings (10)</a></li>
+            <li><a href="javascript:void(0)" onclick="app.navigate('music')">Concerts & EDM (10)</a></li>
+            <li><a href="javascript:void(0)" onclick="app.navigate('business')">Tech Conclaves (10)</a></li>
+            <li><a href="javascript:void(0)" onclick="app.navigate('birthday')">Fensi's 22nd Bash (10)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="javascript:void(0)" onclick="app.openAuthModal('login')">Limelight Sign In</a></li>
+            <li><a href="javascript:void(0)" onclick="app.navigate('bookings')">My Reservations</a></li>
+            <li><a href="javascript:void(0)" onclick="app.navigate('about')">Documentation</a></li>
+            <li><a href="javascript:void(0)" onclick="app.navigate('about')">Support & FAQs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Project Details</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">Academic Demonstration 2026</p>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">Single Page Full-Stack Frontend</p>
+          <span style="display:inline-block; font-size:0.75rem; background:rgba(16,185,129,0.1); color:var(--success); padding:3px 8px; border-radius:4px; border:1px solid rgba(16,185,129,0.3);">
+            ● System Operational
+          </span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Events Ease Platform. Built for University Demonstration.</span>
+        <span>Honoring VIP Celebrant: Fensi (Age 22) 🎉</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Toast Notification -->
+  <div id="toast" class="toast">
+    <i class="fa-solid fa-circle-check" id="toast-icon" style="color:var(--lime-core); font-size:1.2rem;"></i>
+    <span id="toast-msg">Operation completed successfully.</span>
+  </div>
+
+  <!-- ==========================================================================
+       VANILLA JAVASCRIPT LOGIC ENGINE
+       ========================================================================== -->
+  <script src="script.js" defer></script>
+</body>
+</html>
